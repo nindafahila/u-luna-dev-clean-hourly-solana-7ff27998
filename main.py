@@ -94,9 +94,11 @@ class DipLadder:
                     continue
 
             history = self.closes.get(symbol, [])
-            if len(history) >= LOOKBACK + 1:
+            if len(history) >= LOOKBACK + 1 and history[-1] > 0:
                 close = history[-1]
                 trailing_high = max(history[-LOOKBACK - 1:-1])
+                if trailing_high <= 0 or history[-LOOKBACK - 1] <= 0:
+                    continue
                 drawdown = close / trailing_high - 1.0
                 trend = close / history[-LOOKBACK - 1] - 1.0
                 level = 0
